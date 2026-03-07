@@ -1,9 +1,12 @@
-<div class="container">
-    <h1>Products</h1>
-    <table class="table table-striped">
+<x-layout>
+    <x-slot name="heading">
+        Products List
+    </x-slot>
+<div class="table-responsive mt-4">
+    <x-table>
         <thead>
             <tr>
-                <th>ID</th>
+                <th>Id</th>
                 <th>Name</th>
                 <th>Category</th>
             </tr>
@@ -15,19 +18,21 @@
                     <td>{{ $product['name'] }}</td>
                     <td>{{ $product['category'] }}</td>
                 </tr>
+            {{-- @empty
+                <tr>
+                    <td colspan="3" class="text-center">No products found</td>
+                </tr> --}}
             @endforeach
         </tbody>
-    </table>
+    </x-table>
 </div>
-
-<h1>Tasks</h1>
+</x-layout>
+{{-- <h1>Tasks</h1>
 <ul>
     @foreach($tasks as $task)
         <li>{{ $task }}</li>
     @endforeach
 </ul>
 
-<p>Global Variable:</p>
-<p>{{ $shareVariable }}</p>
-
-<p>Product Key: {{ $productKey }}</p>   
+<p>Global Variable: {{ $SharedVariable }}</p>
+<p>Product Key: {{ $productKey }}</p> --}}

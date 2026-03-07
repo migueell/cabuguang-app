@@ -14,8 +14,15 @@ use App\Services\ProductService;
 |--------------------------------------------------------------------------
 */
 
+Route::get('/', function () {
+
+   return view('welcome', ['name' => 'My-App']);  
+//    return 'Hello World'; 
+});
 // HOME ROUTE (Uses ProductController)
-Route::get('/', [ProductController::class, 'index']);
+Route::get('/products', [ProductController::class, 'index']);
+
+Route::get('/users', [UserController::class, 'index']);
 
 // ✅ ADD THIS SECTION
 Route::get('/products', [ProductController::class, 'index']);
@@ -36,8 +43,6 @@ Route::get('/test-container', function (Request $request) {
 Route::get('/test-provider', function (UserService $userService) {
     return $userService->listUsers();
 });
-
-Route::get('/test-users', [UserController::class, 'index']);
 
 // Facades
 Route::get('test-facade', function (UserService $userService) {
@@ -95,4 +100,6 @@ Route::get('/token', function () {
 Route::post('/token', function (Request $request) {
     return $request->all();
 });
+
+
 
